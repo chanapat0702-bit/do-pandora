@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#e4e8e8">
+<meta name="description" content="DO เครื่องดนตรีภาพโฮโลแกรม เล่นด้วยกล้อง เมาส์ หรือสัมผัส">
+<title>DO — Holographic Sound System</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<main class="instrument">
+  <header class="masthead">
+    <div class="identity"><h1>DO<span>.</span></h1><p>HOLOGRAPHIC<br>SOUND SYSTEM</p></div>
+    <div class="actions">
+      <button id="project" type="button" aria-pressed="false">เปิดจอเวที ↗</button>
+      <button id="stageMode" type="button" aria-pressed="false">เต็มจอ</button>
+      <button id="mute" type="button" aria-pressed="false">ปิดเสียง</button>
+      <button class="primary" id="camera" type="button">เปิดกล้อง <span aria-hidden="true">↗</span></button>
+    </div>
+  </header>
+  <div class="console">
+    <section class="stage" id="stage" aria-label="เวทีโฮโลแกรมเล่นเสียง">
+      <canvas id="field" aria-label="กดค้างแล้วลากเพื่อเล่น หรือใช้แป้น A ถึง K" tabindex="0"></canvas>
+      <div class="stage-head">
+        <div class="status"><i></i><span id="status" role="status">โหมดเมาส์ / สัมผัส</span></div>
+        <span id="currentNote" aria-label="โน้ตปัจจุบัน">—</span>
+      </div>
+      <div class="axis"><span>โน้ตต่ำ</span><span>โน้ตสูง</span></div>
+    </section>
+    <section class="stage-mixer" aria-label="Stage Mixer">
+      <header><h2>Stage Mixer</h2><meter id="outputMeter" min="0" max="1" high=".8" optimum=".5" value="0" aria-label="ระดับสัญญาณออก"></meter></header>
+      <div class="mix-channels">
+        <label>ซินธ์ <input id="synthVolume" type="range" min="0" max="100" value="100"></label>
+        <label>Backing track <input id="backingVolume" type="range" min="0" max="100" value="45"></label>
+        <label>Master <input id="volume" type="range" min="0" max="100" value="50"></label>
+        <label>Crossfade <input id="crossfade" type="range" min="-100" max="100" value="0"><span>ซินธ์ ↔ Backing</span></label>
+      </div>
+    </section>
+    <aside class="panel" aria-label="ควบคุมภาพและเสียง">
+      <section class="monitor">
+        <div class="panel-title"><h2>ภาพกล้อง</h2><span id="tracking">ปิดอยู่</span></div>
+        <div class="camera-view" id="preview">
+          <div class="camera-idle" id="cameraIdle">เปิดกล้องเพื่อเล่นด้วยมือ</div>
+          <video id="feed" autoplay playsinline muted hidden></video>
+          <canvas id="landmarks" aria-hidden="true"></canvas>
+        </div>
+        <label class="camera-select" id="cameraSelect" hidden>แหล่งกล้อง<select id="device"><option value="">กล้องเริ่มต้น</option></select></label>
+        <fieldset class="film"><legend>ฟิลเตอร์ภาพกล้อง</legend>
+          <button aria-pressed="true" data-filter="negative">Negative</button>
+          <button aria-pressed="false" data-filter="xray">X-ray</button>
+          <button aria-pressed="false" data-filter="natural">Original</button>
+        </fieldset>
+      </section>
+      <fieldset><legend>ซาวด์ซิสเต็ม</legend>
+        <button aria-pressed="true" data-voice="glass">Prism</button>
+        <button aria-pressed="false" data-voice="bass">Sub</button>
+        <button aria-pressed="false" data-voice="pluck">Pixel</button>
+        <button aria-pressed="false" data-voice="rave">Rave</button>
+        <button aria-pressed="false" data-voice="bloom">Halo</button>
+        <button aria-pressed="false" data-voice="metal">Metal</button>
+        <button aria-pressed="false" data-voice="acid">Acid</button>
+        <button aria-pressed="false" data-voice="mist">Mist</button>
+        <button aria-pressed="false" data-voice="string">Plucked String</button>
+        <button aria-pressed="false" data-voice="fm">FM Keys</button>
+      </fieldset>
+      <label class="volume">ความสว่างเสียง <input id="tone" type="range" min="0" max="100" value="50"></label>
+      <label class="volume">เสียงสะท้อน <input id="echo" type="range" min="0" max="100" value="0"></label>
+      <fieldset><legend>วิธีเล่น</legend>
+        <button aria-pressed="true" data-mode="pinch">จีบนิ้ว</button>
+        <button aria-pressed="false" data-mode="flow">เสียงต่อเนื่อง</button>
+      </fieldset>
+      <fieldset><legend>โฮโลแกรม</legend>
+        <button aria-pressed="true" data-visual="pandora">Pandora</button>
+        <button aria-pressed="false" data-visual="bloom">Bloom</button>
+        <button aria-pressed="false" data-visual="hand">Hand</button>
+        <button aria-pressed="false" data-visual="sketch">Sketch</button>
+      </fieldset>
+      <fieldset id="sketchControls" hidden><legend>จีบนิ้วหรือกดลากเพื่อวาด</legend>
+        <button id="sketchPlay" type="button" aria-pressed="false">▶ เล่นเส้น</button>
+        <button id="sketchClear" type="button">ล้างเส้น</button>
+      </fieldset>
+      <label class="volume">แรงตอบสนองภาพ <input id="reactivity" type="range" min="0" max="100" value="65"></label>
+      <fieldset class="backing"><legend>Backing track</legend>
+        <select id="backing" aria-label="เลือก backing track">
+          <option value="pulse">Pulse · 128 BPM</option>
+          <option value="drift">Drift · 92 BPM</option>
+          <option value="file" disabled>ไฟล์ของฉัน</option>
+        </select>
+        <button id="backingToggle" type="button" aria-pressed="false">▶ เล่นแทร็ก</button>
+        <label class="volume">เลือกไฟล์เสียง<input id="backingFile" type="file" accept="audio/*"></label>
+        <span id="backingStatus" role="status"></span>
+      </fieldset>
+      <fieldset><legend>บันทึกเสียง</legend>
+        <button id="record" type="button" aria-pressed="false">● อัดเสียง</button>
+        <a id="download" hidden>โหลดเสียง</a>
+        <span id="recordStatus" role="status"></span>
+      </fieldset>
+    </aside>
+  </div>
+  <section class="patch-panel" aria-labelledby="patchTitle">
+    <header>
+      <h2 id="patchTitle">Patch Bay</h2>
+      <div class="patch-tools">
+        <select id="patchType" aria-label="ประเภทโหนด">
+          <optgroup label="ซาวด์">
+            <option value="laser">Laser · jsfxr</option>
+            <option value="blast">Explosion · jsfxr</option>
+            <option value="impact">Cyber impact · ZzFX</option>
+            <option value="shimmer">Glass sweep · ZzFX</option>
+          </optgroup>
+          <optgroup label="เอฟเฟกต์เสียง">
+            <option value="filter">Low-pass</option>
+            <option value="drive">Overdrive</option>
+            <option value="space">Space echo</option>
+          </optgroup>
+          <optgroup label="เอฟเฟกต์ภาพ">
+            <option value="hue">Prism hue</option>
+            <option value="glow">Neon glow</option>
+            <option value="contrast">Contrast</option>
+          </optgroup>
+        </select>
+        <button id="patchAdd" type="button">+ เพิ่มโหนด</button>
+      </div>
+    </header>
+    <p id="patchStatus" role="status">ลากจาก OUT ไป IN · คลิกขวาที่ OUT เพื่อถอดสาย</p>
+    <div class="patch-scroll"><div id="patchBoard"><svg aria-hidden="true"></svg></div></div>
+  </section>
+  <footer><span>ซ้าย–ขวาเปลี่ยนโน้ต · ขึ้น–ลงเปลี่ยนลักษณะเสียง</span><span id="hint">กดค้างแล้วลาก หรือกดคีย์ A–K</span><a href="https://film-dna-kinetic-hand-synth.a-film-by-je-1306.chatgpt.site/do-source.zip" download>ดาวน์โหลดซอร์ส · MIT</a></footer>
+</main>
+<script src="./app.js" type="module"></script>
+</body>
+</html>
