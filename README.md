@@ -19,7 +19,7 @@ on first use. Camera frames are processed in the browser.
 
 ## License
 
-DO's original code is MIT-licensed. See LICENSE.txt. The included jsfxr and
+DO's original code is MIT-licensed. See [LICENSE](LICENSE). The included jsfxr and
 ZzFX libraries keep the terms in vendor/jsfxr.UNLICENSE and
 vendor/zzfx.LICENSE. MediaPipe is loaded separately at runtime and is not
 included in this archive.
