@@ -1,6 +1,6 @@
-# DO Holographic Sound System
+# DOMATRIX Holographic Sound System
 
-DO is a browser instrument with camera-based hand tracking, a stage mixer,
+DOMATRIX is a browser instrument with camera-based hand tracking, a stage mixer,
 an audio and visual patch bay, and a separate projection window.
 
 [Play Pandora in your browser](https://film-dna-kinetic-hand-synth.a-film-by-je-1306.chatgpt.site/) — no account required.
@@ -19,7 +19,7 @@ on first use. Camera frames are processed in the browser.
 
 ## License
 
-DO's original code is MIT-licensed. See [LICENSE](LICENSE). The included jsfxr and
+DOMATRIX's original code is MIT-licensed. See [LICENSE](LICENSE). The included jsfxr and
 ZzFX libraries keep the terms in vendor/jsfxr.UNLICENSE and
 vendor/zzfx.LICENSE. MediaPipe is loaded separately at runtime and is not
 included in this archive.

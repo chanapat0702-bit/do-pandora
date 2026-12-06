@@ -51,3 +51,6 @@
 .patch-port.out { right:-7px; }
 .patch-node .patch-port:hover,.patch-node .patch-port.armed { background:var(--port); }
 .patch-remove { position:absolute; top:3px; right:5px; }
+
+.identity h1 { font-size:clamp(28px,7.9vw,113px); letter-spacing:-.085em; }
+.stage-mode .identity h1,.instrument:fullscreen .identity h1 { font-size:clamp(27px,6vw,48px); }

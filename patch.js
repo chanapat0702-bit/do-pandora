@@ -5,7 +5,7 @@ const kinds={
   synth:{label:'Synth',signal:'audio',source:true},
   backing:{label:'Backing',signal:'audio',source:true},
   master:{label:'Master',signal:'audio',sink:true},
-  scene:{label:'ฉาก DO',signal:'visual',source:true},
+  scene:{label:'ฉาก DOMATRIX',signal:'visual',source:true},
   screen:{label:'Stage screen',signal:'visual',sink:true},
   laser:{label:'Laser · jsfxr',signal:'audio',source:true,preset:'laserShoot'},
   blast:{label:'Explosion · jsfxr',signal:'audio',source:true,preset:'explosion'},
